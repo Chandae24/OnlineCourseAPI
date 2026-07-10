@@ -1,122 +1,357 @@
-# KIM Online Course API
+# 🎓 KIM Online Course API
 
-The **KIM Online Course API** is a RESTful backend service for the KIM e-learning platform. It provides HTTP endpoints to manage **courses**, **lessons/modules**, **users**, and **enrollments**. In practice, this API likely uses a Node.js/Express backend (Express is “a minimal and flexible Node.js web application framework” ideal for building APIs【47†L87-L94】) with a database (e.g. MongoDB) for persistent storage.  For example, a similar open-source e-learning API is described as a “RESTful API built using Node.js, Express, and MongoDB” that lets instructors create courses and students enroll and access content【52†L275-L282】.
+A robust and scalable RESTful API for the **KIM Online Course Platform**, built with **Node.js**, **Express.js**, and **MongoDB**. This backend provides secure authentication, course management, lesson management, enrollments, and user administration for modern e-learning applications.
 
-To make the project easy to use, the README will follow best practices. It should serve as the project’s roadmap, enabling someone to **clone and run the application in minutes**【43†L103-L110】. In other words, after reading the documentation, a new developer should be able to set up the API in under 10 minutes【43†L103-L110】.
+---
 
-## Technology Stack
+## 🚀 Overview
 
-This project is expected to use a **JavaScript/Node.js** stack. The server is probably built with **Express**, a popular web framework for Node.js that provides routing and middleware for APIs【47†L87-L94】. Express is lightweight and well-suited for rapid API development. The data layer is likely a database such as **MongoDB** (as in many Node/Express projects【52†L275-L282】), but it could also use SQL (e.g. PostgreSQL) depending on implementation. Other components may include:
+The **KIM Online Course API** serves as the backend engine for an online learning platform. It exposes RESTful endpoints that allow frontend applications (Web, Mobile, or Desktop) to perform operations such as:
 
-- **Node.js** – JavaScript runtime for the server.
-- **Express.js** – Web framework for handling HTTP routes and JSON.
-- **Database** – Example: MongoDB (as per the e-learning API reference【52†L275-L282】).
-- **Environment/config** – `.env` file to store secrets (DB URI, port, etc.).
-- **Authentication** – Possibly JSON Web Tokens (JWT) or sessions for user auth.
+- User Registration & Authentication
+- Course Management
+- Lesson & Module Management
+- Student Enrollment
+- Learning Progress Tracking
+- Role-Based Authorization
+- User Profile Management
 
-In summary, the API uses standard web technologies (Node/Express) so it can be deployed on any modern server or cloud platform.
+---
 
-## Installation
+## ✨ Features
 
-To set up the project locally, the README will give step-by-step installation instructions. For example:
+- 🔐 JWT Authentication
+- 👤 User Registration & Login
+- 🎓 Course CRUD Operations
+- 📚 Lesson & Module Management
+- 📝 Student Enrollment
+- 📊 Learning Progress Tracking
+- 👨‍🏫 Instructor & Admin Roles
+- 🔍 Search & Filter Courses
+- 📁 RESTful API Design
+- 🌐 MongoDB Database Integration
+- ⚡ Error Handling & Validation
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/SILAMEAS/kim-online-course-api.git
-   ```  
-2. **Install dependencies:**
-   ```bash
-   cd kim-online-course-api
-   npm install
-   ```  
-3. **Set up configuration:**  
-   Copy the example environment file and fill in required values. For example:
-   ```bash
-   cp .env.example .env
-   ```  
-   Then edit `.env` to add your database connection string, any API keys, and the port number. (This follows the common pattern shown in examples【62†L195-L203】.)
-4. **Run the server:**
-   ```bash
-   npm run dev   # or `npm start` for production mode
-   ```  
-   The server should now be running (e.g. at `http://localhost:3000` by default).
+---
 
-These quick start steps mirror common Node.js setup patterns【62†L195-L203】. They ensure that a developer can clone the repo, install dependencies, configure environment variables, and launch the API without confusion. If performed correctly, the README’s Quick Start guide will allow setup in under 10 minutes【43†L103-L110】.
+# 🛠 Technology Stack
 
-## Usage
+| Technology | Description |
+|------------|-------------|
+| Node.js | JavaScript Runtime |
+| Express.js | REST API Framework |
+| MongoDB | NoSQL Database |
+| Mongoose | MongoDB ODM |
+| JWT | Authentication |
+| bcrypt.js | Password Encryption |
+| dotenv | Environment Variables |
+| CORS | Cross-Origin Resource Sharing |
+| Nodemon | Development Server |
 
-With the server running, the API can be accessed via its base URL (e.g. `http://localhost:3000/`). Clients (frontend apps, Postman, etc.) send HTTP requests to the defined endpoints. The README will explain any required authentication (e.g. obtaining a JWT token via a login endpoint) and any base path prefix (for example, `/api`). Typical usage notes include:
+---
 
-- How to set or unset environment variables (e.g. `PORT`, `MONGODB_URI`).
-- Commands for running in development (`npm run dev`) vs production (`npm start`).
-- Testing instructions if available (e.g. any test suite or example scripts).
+# 📁 Project Structure
 
-The documentation should make clear how to start the API and how to format requests, so that any developer or integrator can begin interacting with it immediately.
-
-## API Endpoints
-
-The README will include a section that **lists all key API endpoints** along with their HTTP methods and brief descriptions (often in a table or bullet list). For example (illustrative):
-
-- `POST /auth/register` – Create a new user account.
-- `POST /auth/login` – Authenticate an existing user (returns a token).
-- `GET /users/me` – Get the profile of the authenticated user.
-- `GET /courses` – List all courses.
-- `GET /courses/{id}` – Get details for a single course by ID.
-- `POST /courses` – Create a new course (admin/instructor only).
-- `PUT /courses/{id}` – Update an existing course.
-- `DELETE /courses/{id}` – Delete a course.
-- `POST /courses/{id}/enroll` – Enroll the current user in the course.
-- `GET /courses/{id}/lessons` – List lessons or modules for a course.
-- `POST /courses/{id}/lessons` – Add a lesson to a course.
-
-Each entry will clarify the URL path, method, and purpose. This format (similar to the “Example API Endpoints” section in documentation【62†L289-L293】) helps developers quickly see all available operations and how to use them. For instance, the reference example from a tutorial shows exactly this kind of list【62†L289-L293】.
-
-By documenting endpoints clearly, the README acts as a quick reference for integrators: they can find at a glance how to perform tasks like registering users, managing courses, and handling enrollment.
-
-## Example Requests
-
-To make usage concrete, the README will show sample HTTP requests and responses. For example, it might include an example of creating a course:
-
-```http
-POST /courses
-Content-Type: application/json
-
-{
-  "title": "Introduction to APIs",
-  "description": "Learn how to build REST APIs with Node.js and Express",
-  "category": "Web Development"
-}
+```text
+kim-online-course-api/
+│
+├── src/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── services/
+│   ├── utils/
+│   ├── validations/
+│   └── app.js
+│
+├── uploads/
+├── .env.example
+├── package.json
+├── server.js
+└── README.md
 ```
 
-And an example JSON response (HTTP 201 Created):
+---
+
+# ⚙ Installation
+
+## Clone the Repository
+
+```bash
+git clone https://github.com/SILAMEAS/kim-online-course-api.git
+```
+
+Navigate to the project
+
+```bash
+cd kim-online-course-api
+```
+
+Install dependencies
+
+```bash
+npm install
+```
+
+---
+
+# 🔑 Environment Variables
+
+Create a `.env` file in the project root.
+
+```env
+PORT=3000
+
+MONGODB_URI=mongodb://localhost:27017/kim-online-course
+
+JWT_SECRET=your_secret_key
+
+JWT_EXPIRE=7d
+```
+
+---
+
+# ▶ Running the Project
+
+Development
+
+```bash
+npm run dev
+```
+
+Production
+
+```bash
+npm start
+```
+
+The API will be available at
+
+```
+http://localhost:3000
+```
+
+---
+
+# 📖 API Documentation
+
+## Authentication
+
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| POST | /api/auth/register | Register User |
+| POST | /api/auth/login | Login |
+| GET | /api/auth/profile | Current User |
+
+---
+
+## Users
+
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| GET | /api/users | Get All Users |
+| GET | /api/users/:id | Get User |
+| PUT | /api/users/:id | Update User |
+| DELETE | /api/users/:id | Delete User |
+
+---
+
+## Courses
+
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| GET | /api/courses | Get All Courses |
+| GET | /api/courses/:id | Get Course |
+| POST | /api/courses | Create Course |
+| PUT | /api/courses/:id | Update Course |
+| DELETE | /api/courses/:id | Delete Course |
+
+---
+
+## Lessons
+
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| GET | /api/courses/:courseId/lessons | Get Lessons |
+| POST | /api/courses/:courseId/lessons | Create Lesson |
+| PUT | /api/lessons/:id | Update Lesson |
+| DELETE | /api/lessons/:id | Delete Lesson |
+
+---
+
+## Enrollments
+
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| POST | /api/courses/:id/enroll | Enroll Student |
+| GET | /api/enrollments | My Enrollments |
+| DELETE | /api/enrollments/:id | Cancel Enrollment |
+
+---
+
+# 📦 Example Request
+
+## Register
+
+```http
+POST /api/auth/register
+```
 
 ```json
 {
-  "id": "601c9b5f8f1d2c0015b3b456",
-  "title": "Introduction to APIs",
-  "description": "Learn how to build REST APIs with Node.js and Express",
-  "category": "Web Development",
-  "createdAt": "2026-03-09T12:00:00.000Z"
+  "name": "Kim Sour",
+  "email": "kim@gmail.com",
+  "password": "12345678"
 }
 ```
 
-These snippets illustrate the request body and the returned data structure. Including such examples (as in the tutorials and docs) makes it clear how the API expects clients to format data【62†L300-L307】. Each example block will be accompanied by an explanation of the fields. This ensures that front-end developers or API consumers can model their requests correctly.
+Response
 
-## Summary for Client
+```json
+{
+  "success": true,
+  "message": "User registered successfully"
+}
+```
 
-- **Purpose:** This API is the backend engine for the KIM Online Course platform. It **centralizes data and logic** for all course-related operations (user accounts, course content, progress tracking, etc.). In plain terms, it lets your frontend (web or mobile app) perform actions like sign up users, create and fetch courses, and record progress via HTTP calls.
-- **Benefits:** Because the API is a standalone service, the client application can change or scale independently of the data layer. It ensures consistency and security (for example, by handling authentication and input validation on the server side). The API follows standard REST conventions, which means it is predictable and can be used by many types of clients.
-- **Key Features:** Typical features include user registration/login, role-based access (e.g. admin vs student), CRUD operations for courses and lessons, and enrollment flows. Once this API is deployed, your team can easily integrate it with any frontend or third-party service.
+---
 
-## Deployment
+## Login
 
-Finally, the README will guide how to deploy the API to a production environment. For example, it might recommend using a cloud platform or container:
+```http
+POST /api/auth/login
+```
 
-- **Host Platform:** You can deploy this Node.js/Express app on any Node-friendly host. For example, Heroku is a popular PaaS that natively supports Node.js (and even lets you deploy via Docker)【57†L47-L50】. Another option is AWS Elastic Beanstalk or any container service (Docker/Kubernetes).
-- **Environment Variables:** In production, set the same environment variables (database URI, secret keys, etc.) in your hosting environment. Ensure the `PORT` is configured (or use the default 3000).
-- **Database:** Provision the database (MongoDB or SQL) on a managed service (e.g. MongoDB Atlas, AWS RDS). Update the connection string in the production `.env`.
-- **Security & Performance:** Enable HTTPS/SSL at the server or proxy level. Consider using a process manager (like PM2) or clustering for fault tolerance and scalability.
+```json
+{
+  "email": "kim@gmail.com",
+  "password": "12345678"
+}
+```
 
-By following these steps, the KIM API can be made live and accessible. In short, the deployment instructions will explain how to push the code, set config vars, and start the service so that the API runs continuously in the target environment. With Heroku as an example, you would essentially push this code to a Heroku Git repository and it would build and launch the Node app (Heroku’s platform has built-in support for Node as noted【57†L47-L50】).  
+Response
 
-# OnlineCourseAPI
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiIs..."
+}
+```
+
+---
+
+## Create Course
+
+```http
+POST /api/courses
+```
+
+```json
+{
+  "title": "Node.js Masterclass",
+  "description": "Complete backend development course.",
+  "category": "Programming",
+  "price": 49.99
+}
+```
+
+Response
+
+```json
+{
+  "_id": "6876fd34...",
+  "title": "Node.js Masterclass",
+  "description": "Complete backend development course.",
+  "category": "Programming",
+  "price": 49.99,
+  "createdAt": "2026-01-20T10:00:00Z"
+}
+```
+
+---
+
+# 🧪 Testing
+
+Run tests
+
+```bash
+npm test
+```
+
+---
+
+# 🚀 Deployment
+
+This API can be deployed to:
+
+- Render
+- Railway
+- Heroku
+- DigitalOcean
+- AWS
+- Azure
+- Google Cloud
+- Docker
+
+Production checklist:
+
+- Configure environment variables
+- Enable HTTPS
+- Connect MongoDB Atlas
+- Configure CORS
+- Use PM2 or Docker
+- Enable Logging & Monitoring
+
+---
+
+# 🔒 Authentication
+
+The API uses **JWT (JSON Web Token)**.
+
+Example Authorization Header
+
+```http
+Authorization: Bearer YOUR_ACCESS_TOKEN
+```
+
+---
+
+# 📌 Roadmap
+
+- Email Verification
+- Forgot Password
+- Refresh Token
+- File Upload
+- Video Streaming
+- Payment Integration
+- Course Reviews
+- Notifications
+- Swagger Documentation
+- Admin Dashboard
+
+---
+
+# 👨‍💻 Author
+
+**Kim Sour**
+
+💼 Full-Stack Web Developer
+
+🌐 Portfolio: https://moeurk-kimsour.vercel.app/
+
+🐙 GitHub: https://github.com/moeurkkimsour
+
+💼 LinkedIn: https://www.linkedin.com/in/moeurk-kimsour-4553803bb
+
+📧 Email: moeurkkimsour@gmail.com
+
+---
+
+# 📄 License
+
+This project is licensed under the MIT License.
+
+---
+
+⭐ If you found this project helpful, please consider giving it a **Star** on GitHub!
